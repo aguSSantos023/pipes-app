@@ -5,11 +5,12 @@ import { routes } from './app.routes';
 
 import localeES from '@angular/common/locales/es';
 import localeFR from '@angular/common/locales/fr';
+import { LocaleS } from './services/locale-s';
 
 
 
 registerLocaleData(localeES, 'es')
-registerLocaleData(localeES, 'fr')
+registerLocaleData(localeFR, 'fr')
 
 
 export const appConfig: ApplicationConfig = {
@@ -19,7 +20,9 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     {
       provide: LOCALE_ID,
-      useValue: 'es'
+      // useValue: 'es',
+      deps: [LocaleS],
+      useFactory: ( LocaleS: LocaleS ) => LocaleS.getLocale,
     }
   ]
 };

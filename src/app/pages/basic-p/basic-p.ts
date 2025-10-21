@@ -1,5 +1,6 @@
 import { DatePipe, LowerCasePipe, TitleCasePipe, UpperCasePipe } from '@angular/common';
-import { Component, effect, signal } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
+import { AvailableLocal, LocaleS } from '../../services/locale-s';
 
 @Component({
   selector: 'app-basic-p',
@@ -8,6 +9,8 @@ import { Component, effect, signal } from '@angular/core';
   styleUrl: './basic-p.css'
 })
 export default class BasicP {
+
+  localeService = inject(LocaleS)
 
   nameLower = signal<string>('agustin')
   nameUpper = signal<string>('AGUSTIN')
@@ -24,5 +27,11 @@ export default class BasicP {
     onCleanup(() => clearInterval(interval))
   })
 
+
+  changeLocale(locale: AvailableLocal): void{
+    console.log(locale);
+
+    this.localeService.changeLocal(locale)
+  }
 
 }
